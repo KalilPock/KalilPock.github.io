@@ -7,14 +7,11 @@
     "node": ">=22.22.0"
   },
   "scripts": {
-    "predev": "node scripts/fetch-homelab.mjs --if-env",
     "dev": "astro dev",
     "start": "astro dev",
-    "prebuild": "node scripts/fetch-homelab.mjs --if-env",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "fetch:homelab": "node scripts/fetch-homelab.mjs --write"
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

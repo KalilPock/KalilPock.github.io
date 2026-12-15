@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - "README.md"
-      - "deploy/**"
+      - "docs/**"
       - ".github/**"
   workflow_dispatch:
 
@@ -39,12 +39,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          # Opcional: só funciona se o runner alcançar o Pi-hole
-          # (ex.: self-hosted runner na LAN). Sem isso, o JSON commitado é usado.
-          PIHOLE_URL: ${{ secrets.PIHOLE_URL }}
-          PIHOLE_API_KEY: ${{ secrets.PIHOLE_API_KEY }}
-          PIHOLE_SHOW_DOMAINS: ${{ vars.PIHOLE_SHOW_DOMAINS }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
