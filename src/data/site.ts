@@ -1,9 +1,9 @@
 export const site = {
   name: "Kalil Maciel Pock",
   handle: "KalilPock",
-  title: "Kalil Maciel Pock — Desenvolvedor Full Stack",
+  title: "Kalil Maciel Pock — Desenvolvedor Back-end Java & Node.js",
   description:
-    "Portfólio de Kalil Maciel Pock, desenvolvedor full stack em Curitiba. Node.js, Astro, Java e Supabase; professor de back-end e banco de dados na SEED-PR.",
+    "Desenvolvedor back-end em Curitiba. APIs e sistemas transacionais em Java, Spring Boot, Node.js e PostgreSQL. Entrega em Astro e deploy em Linux e Docker.",
   url: "https://kalilpock.github.io",
   locale: "pt-BR",
   location: "Curitiba, PR",
@@ -13,25 +13,24 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/kalilpock",
   },
   hero: {
-    kicker: "desenvolvedor full stack · curitiba",
+    kicker: "desenvolvedor back-end · java & node.js",
     tagline:
-      "Desenvolvo aplicações web de ponta a ponta — do back-end em Node.js e Java à interface em Astro.",
-    secondary:
-      "Sou autônomo, professor no ensino técnico e mantenho um homelab com Pi-hole e o back-end dos meus projetos.",
+      "Projeto e construo APIs, sistemas transacionais e arquitetura de dados em Java (Spring Boot), Node.js e PostgreSQL — do banco de dados ao deploy em servidores Linux.",
     chips: [
-      "java · node.js · astro",
-      "react native · kotlin · supabase",
-      "linux · docker · homelab",
+      "Java · Spring Boot",
+      "Node.js · PostgreSQL",
+      "Astro · Docker · Linux",
     ],
   },
   about: {
     paragraphs: [
-      "Sou Kalil Maciel Pock, desenvolvedor full stack em Curitiba. Trabalho de forma autônoma construindo aplicações com Node.js, Astro, Java, Kotlin, React Native e Supabase.",
-      "Também sou professor no Ensino Médio Técnico em Sistemas, ofertado pela SEED-PR, com as disciplinas de back-end e banco de dados. Ensinar me obriga a explicar o porquê das escolhas técnicas — e isso melhora o que eu construo.",
-      "Tenho um homelab onde rodo o Pi-hole em Docker e hospedo o back-end dos meus projetos. É onde testo infraestrutura e venho estudando cloud e DevOps.",
+      "Trabalho com desenvolvimento back-end em Java (Spring Boot) e Node.js. No FastTique, plataforma de ingressos com split payment, implementei as regras de repasse entre produtores, o controle transacional dos lotes para evitar venda duplicada, os webhooks de confirmação de pagamento e a estrutura para múltiplos organizadores sobre PostgreSQL. O back-end está em fase de testes e Q.A, com lançamento previsto para janeiro de 2027. No Isótopos, sistema de anotações em nuvem, a API em Node.js segue MVC com middlewares de autenticação e validação, com persistência em PostgreSQL via Supabase.",
+      "Em parceria com agências de marketing, desenvolvo três landing pages para clínicas médicas e odontológicas com Astro e Tailwind CSS. Duas já estão no ar e a terceira entra em janeiro de 2027. As páginas saem com JavaScript zero por padrão, o que reduz o tempo de carregamento para campanhas de tráfego pago, e são construídas com foco em Core Web Vitals, SEO técnico e responsividade.",
+      "Sou professor no Ensino Médio Técnico em Sistemas pela SEED-PR, nas disciplinas de back-end e banco de dados. A rotina em sala exige comunicação clara e domínio dos fundamentos, e isso se reflete na forma como documento e apresento decisões técnicas.",
+      "O back-end do Isótopos roda em contêiner Docker em um servidor Linux próprio, enquanto o front-end fica hospedado na Netlify. O deploy deste portfólio roda em GitHub Actions. Esse ambiente é onde testo deploy e configuração de servidor antes de aplicar o mesmo processo em projetos maiores.",
     ],
     facts: [
-      { label: "Atuação", value: "Desenvolvedor full stack autônomo" },
+      { label: "Atuação", value: "Desenvolvedor Back-end (Java & Node.js)" },
       {
         label: "Formação",
         value:
@@ -39,7 +38,10 @@ export const site = {
       },
       { label: "Ensino", value: "Ensino Médio Técnico em Sistemas — SEED-PR" },
       { label: "Local", value: "Curitiba, PR" },
-      { label: "Interesses", value: "Infraestrutura, cloud e DevOps" },
+      {
+        label: "Foco",
+        value: "APIs, sistemas transacionais e dados relacionais",
+      },
     ],
   },
   nav: [

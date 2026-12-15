@@ -6,23 +6,27 @@ export interface StackGroup {
 
 export const stack: StackGroup[] = [
   {
-    title: "Linguagens & back-end",
-    blurb: "O que uso para construir serviços.",
-    items: ["Java", "Node.js", "JavaScript", "PostgreSQL", "Supabase"],
+    title: "Back-end & Dados",
+    blurb: "APIs, regras de negócio e persistência relacional.",
+    items: [
+      "Java",
+      "Spring Boot",
+      "Node.js",
+      "JavaScript",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase",
+      "APIs REST",
+    ],
   },
   {
-    title: "Front-end & mobile",
-    blurb: "Interfaces web e aplicativos.",
-    items: ["Astro", "Tailwind", "HTML", "CSS", "React Native", "Kotlin"],
+    title: "Front-end (Entrega & Performance)",
+    blurb: "Interfaces estáticas e rápidas para conversão.",
+    items: ["Astro", "Tailwind CSS", "HTML5", "CSS3"],
   },
   {
-    title: "Infra & ferramentas",
-    blurb: "O ambiente onde tudo roda.",
-    items: ["Linux", "Docker", "Git"],
-  },
-  {
-    title: "Estudando",
-    blurb: "O que estou aprendendo agora.",
-    items: ["GitHub Actions", "Infraestrutura & cloud", "DevOps"],
+    title: "Infraestrutura & DevOps",
+    blurb: "Onde os serviços rodam e como o código é entregue.",
+    items: ["Linux", "Docker", "Git", "GitHub Actions"],
   },
 ];

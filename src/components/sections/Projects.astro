@@ -1,86 +1,90 @@
 ---
 import { projects } from "@data/projects";
-import type { ProjectCategory } from "@data/projects";
 import Section from "@components/ui/Section.astro";
 import SectionHeading from "@components/ui/SectionHeading.astro";
 import Tag from "@components/ui/Tag.astro";
-
-const categoryLabels: Record<ProjectCategory, string> = {
-  fullstack: "full stack",
-  homelab: "homelab",
-  "ci-cd": "ci/cd",
-};
-
-const filterTabs = [
-  { id: "all", label: "Todos" },
-  { id: "fullstack", label: "Full Stack" },
-  { id: "homelab", label: "Homelab" },
-  { id: "ci-cd", label: "CI/CD" },
-];
 ---
 
 <Section id="projetos" label="Projetos">
   <SectionHeading
     eyebrow="03 — projetos"
-    title="Projetos e experimentos"
-    description="Do sistema de anotações ao homelab que roda meus serviços."
+    title="Estudos de caso"
+    description="Três entregas com contexto, decisões de arquitetura e links para código ou demonstração."
   />
 
-  <div class="mt-8 flex flex-wrap items-center gap-2" data-reveal>
-    {
-      filterTabs.map((tab, idx) => (
-        <button
-          type="button"
-          data-project-filter={tab.id}
-          aria-pressed={idx === 0 ? "true" : "false"}
-          class={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-all duration-200 focus-visible:outline-none ${
-            idx === 0
-              ? "border-accent bg-accent/10 text-accent"
-              : "border-border bg-transparent text-muted hover:border-accent/40 hover:text-fg"
-          }`}
-        >
-          {tab.label}
-        </button>
-      ))
-    }
-  </div>
-
-  <div class="mt-8 grid gap-5 md:grid-cols-2">
+  <div class="mt-10 grid gap-5 md:grid-cols-2">
     {
       projects.map((project) => (
         <article
-          class="surface group relative overflow-hidden p-6 transition-opacity duration-200"
+          class={`surface group relative flex h-full flex-col overflow-hidden p-6 transition-opacity duration-200 md:p-7 ${
+            project.highlight ? "border-accent/30 md:col-span-2" : ""
+          }`}
           data-reveal
           data-tilt
           data-tilt-max="5"
           data-spotlight
-          data-project-category={project.category}
         >
           <div
             data-tilt-glare
             class="pointer-events-none absolute inset-0 rounded-[var(--radius-lg)] opacity-0"
             style="transition: opacity 200ms ease"
             aria-hidden="true"
-          >
-          </div>
+          />
 
-          <div class="flex items-center justify-between gap-3">
-            <Tag label={categoryLabels[project.category]} tone="accent" />
-            {
-              project.status && (
-                <span class="font-mono text-xs text-subtle">
-                  {project.status}
+          {project.highlight && (
+            <div
+              class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
+              aria-hidden="true"
+            />
+          )}
+
+          <div class="relative flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <Tag label={project.category} tone="accent" />
+              {project.highlight && (
+                <span class="inline-flex items-center rounded-full border border-accent-2/30 bg-accent-2/10 px-2.5 py-1 font-mono text-[11px] leading-none text-accent-2">
+                  destaque
                 </span>
-              )
-            }
+              )}
+            </div>
+            {project.status && (
+              <span class="font-mono text-xs text-subtle">{project.status}</span>
+            )}
           </div>
 
-          <h3 class="mt-4 text-xl font-semibold text-fg">{project.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            {project.summary}
-          </p>
+          <h3
+            class={`relative mt-4 font-semibold text-fg ${
+              project.highlight ? "text-2xl md:text-3xl" : "text-xl"
+            }`}
+          >
+            {project.title}
+          </h3>
+          <p class="relative mt-1 text-sm text-muted">{project.subtitle}</p>
 
-          <ul class="mt-4 flex flex-wrap gap-1.5">
+          <div
+            class={`relative mt-5 grid gap-5 ${
+              project.highlight ? "md:grid-cols-2 md:gap-8" : ""
+            }`}
+          >
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                {project.challenge.label}
+              </h4>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                {project.challenge.text}
+              </p>
+            </div>
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                Arquitetura &amp; engenharia
+              </h4>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                {project.engineering}
+              </p>
+            </div>
+          </div>
+
+          <ul class="relative mt-5 flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
               <li>
                 <Tag label={tag} />
@@ -88,34 +92,30 @@ const filterTabs = [
             ))}
           </ul>
 
-          {
-            (project.repo || project.demo) && (
-              <div class="mt-5 flex flex-wrap gap-4 text-sm">
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-underline text-accent"
-                    data-cursor="link"
-                  >
-                    código ↗
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-underline text-accent"
-                    data-cursor="link"
-                  >
-                    demo ↗
-                  </a>
-                )}
-              </div>
-            )
-          }
+          {(project.links.length > 0 || project.linksNote) && (
+            <div class="relative mt-auto pt-5">
+              {project.links.length > 0 && (
+                <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-underline text-accent"
+                      data-cursor="link"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+              {project.linksNote && (
+                <p class="mt-2 text-xs leading-relaxed text-subtle">
+                  {project.linksNote}
+                </p>
+              )}
+            </div>
+          )}
         </article>
       ))
     }

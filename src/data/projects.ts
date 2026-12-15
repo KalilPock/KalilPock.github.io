@@ -1,41 +1,72 @@
-export type ProjectCategory = "fullstack" | "homelab" | "ci-cd";
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
 
 export interface Project {
   title: string;
-  summary: string;
-  category: ProjectCategory;
-  tags: string[];
-  repo?: string;
-  demo?: string;
+  subtitle: string;
+  category: string;
+  highlight?: boolean;
   status?: string;
-  featured?: boolean;
+  challenge: {
+    label: string;
+    text: string;
+  };
+  engineering: string;
+  tags: string[];
+  links: ProjectLink[];
+  linksNote?: string;
 }
 
 export const projects: Project[] = [
   {
+    title: "FastTique",
+    subtitle: "Plataforma de ingressos com split payment",
+    category: "back-end",
+    highlight: true,
+    status: "Lançamento em janeiro de 2027",
+    challenge: {
+      label: "Problema",
+      text: "Produtores de eventos independentes perdem margem em plataformas tradicionais, que cobram taxas altas e demoram para repassar o valor das vendas.",
+    },
+    engineering:
+      "Back-end em Java com Spring Boot e PostgreSQL. As regras de split payment definem o repasse de cada organizador; o controle transacional impede a venda duplicada de lotes; webhooks atualizam a confirmação do pagamento; e a arquitetura já está preparada para múltiplos organizadores. O back-end está em fase de testes e Q.A.",
+    tags: ["Java", "Spring Boot", "PostgreSQL", "Split Payment", "REST API"],
+    links: [{ label: "front-end (prévia)", href: "https://fasttique.netlify.app/" }],
+    linksNote:
+      "A prévia mostra apenas o front-end. O back-end entra no ar com o lançamento, em janeiro de 2027.",
+  },
+  {
     title: "Isótopos",
-    summary:
-      "Sistema de anotações em nuvem com arquitetura MVC. Back-end em Node.js com middlewares de autenticação, front em Astro + Tailwind e dados no Supabase (PostgreSQL). Front na Netlify e back-end no meu homelab.",
-    category: "fullstack",
-    tags: ["Node.js", "Astro", "Tailwind", "Supabase", "MVC"],
-    repo: "https://github.com/KalilPock/Isotopos",
-    demo: "https://isotopo.netlify.app/login/",
+    subtitle: "Sistema de anotações em nuvem",
+    category: "full stack",
     status: "no ar",
-    featured: true,
+    challenge: {
+      label: "Problema",
+      text: "Aplicação web para organizar notas com persistência em nuvem, autenticação e baixa latência.",
+    },
+    engineering:
+      "API em Node.js organizada em MVC, com middlewares de autenticação e validação de entrada. Os dados ficam em PostgreSQL no Supabase e a interface é feita em Astro e Tailwind CSS. No deploy híbrido, o front-end fica na Netlify e o back-end roda containerizado em Docker, em um servidor Linux próprio.",
+    tags: ["Node.js", "PostgreSQL", "MVC", "Astro", "Docker", "Supabase"],
+    links: [
+      { label: "código", href: "https://github.com/KalilPock/Isotopos" },
+      { label: "demo", href: "https://isotopo.netlify.app/login/" },
+    ],
   },
   {
-    title: "Homelab",
-    summary:
-      "Servidor local onde rodo o Pi-hole, em Docker, e hospedo o back-end dos meus projetos.",
-    category: "homelab",
-    tags: ["Linux", "Docker", "Pi-hole"],
-    featured: true,
-  },
-  {
-    title: "Pipeline CI/CD",
-    summary: "Pipeline com GitHub Actions para build e deploy automáticos.",
-    category: "ci-cd",
-    tags: ["GitHub Actions", "Docker", "Git"],
-    status: "em andamento",
+    title: "Landing Pages de Alta Performance",
+    subtitle: "Parceria com agências de marketing",
+    category: "front-end",
+    status: "2 de 3 no ar",
+    challenge: {
+      label: "Contexto",
+      text: "Três páginas institucionais e de captação para clínicas médicas e odontológicas, desenvolvidas em parceria com agências de marketing. Duas já estão no ar e a terceira entra em janeiro de 2027.",
+    },
+    engineering:
+      "Construção com Astro e Tailwind CSS sobre arquitetura zero-JS por padrão: o HTML é gerado estático e só recebe JavaScript onde há interação. O foco é carregamento rápido e Core Web Vitals para tráfego pago, com SEO técnico e layout responsivo.",
+    tags: ["Astro", "Tailwind CSS", "Performance Web", "SEO Técnico"],
+    links: [{ label: "oralclin.com.br", href: "https://oralclin.com.br/" }],
+    linksNote: "Terceira página sem link público até o lançamento, em janeiro de 2027.",
   },
 ];

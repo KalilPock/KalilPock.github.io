@@ -2,7 +2,6 @@ import { initContact } from "./contact";
 import { initCursor } from "./cursor";
 import { initMagnetic } from "./magnetic";
 import { initParticles } from "./particles";
-import { initProjectFilters } from "./projects";
 import { initReveal } from "./reveal";
 import { initScrollSpy } from "./scrollspy";
 import { initSpotlight } from "./spotlight";
@@ -28,7 +27,6 @@ function boot(): void {
     initTilt();
     initSpotlight();
     initScrollSpy();
-    initProjectFilters();
     initContact();
     initReveal();
   } catch (error) {
