@@ -31,8 +31,8 @@ export const projects: Project[] = [
       text: "Produtores de eventos independentes perdem margem em plataformas tradicionais, que cobram taxas altas e demoram para repassar o valor das vendas.",
     },
     engineering:
-      "Back-end em Java com Spring Boot e PostgreSQL. As regras de split payment definem o repasse de cada organizador; o controle transacional impede a venda duplicada de lotes; webhooks atualizam a confirmação do pagamento; e a arquitetura já está preparada para múltiplos organizadores. O back-end está em fase de testes e Q.A.",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "Split Payment", "REST API"],
+      "Back-end em Java com Spring Boot e PostgreSQL. As regras de split payment definem o repasse de cada organizador; o controle transacional impede a venda duplicada de lotes; webhooks atualizam a confirmação do pagamento; e a arquitetura já está preparada para múltiplos organizadores. O back-end está em fase final de testes.",
+    tags: ["Java", "Spring Boot", "PostgreSQL", "TypeScript", "Split Payment", "APIs REST"],
     links: [{ label: "front-end (prévia)", href: "https://fasttique.netlify.app/" }],
     linksNote:
       "A prévia mostra apenas o front-end. O back-end entra no ar com o lançamento, em janeiro de 2027.",
@@ -58,15 +58,16 @@ export const projects: Project[] = [
     title: "Landing Pages de Alta Performance",
     subtitle: "Parceria com agências de marketing",
     category: "front-end",
-    status: "2 de 3 no ar",
+    status: "2 de 3 no ar · 1 link público",
     challenge: {
       label: "Contexto",
       text: "Três páginas institucionais e de captação para clínicas médicas e odontológicas, desenvolvidas em parceria com agências de marketing. Duas já estão no ar e a terceira entra em janeiro de 2027.",
     },
     engineering:
       "Construção com Astro e Tailwind CSS sobre arquitetura zero-JS por padrão: o HTML é gerado estático e só recebe JavaScript onde há interação. O foco é carregamento rápido e Core Web Vitals para tráfego pago, com SEO técnico e layout responsivo.",
-    tags: ["Astro", "Tailwind CSS", "Performance Web", "SEO Técnico"],
+    tags: ["Astro", "Tailwind CSS", "TypeScript", "Performance Web", "SEO Técnico"],
     links: [{ label: "oralclin.com.br", href: "https://oralclin.com.br/" }],
-    linksNote: "Terceira página sem link público até o lançamento, em janeiro de 2027.",
+    linksNote:
+      "A segunda página está no ar, mas ainda sem domínio público; a terceira entra em janeiro de 2027.",
   },
 ];

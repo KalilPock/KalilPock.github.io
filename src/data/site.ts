@@ -24,10 +24,9 @@ export const site = {
   },
   about: {
     paragraphs: [
-      "Trabalho com desenvolvimento back-end em Java (Spring Boot) e Node.js. No FastTique, plataforma de ingressos com split payment, implementei as regras de repasse entre produtores, o controle transacional dos lotes para evitar venda duplicada, os webhooks de confirmação de pagamento e a estrutura para múltiplos organizadores sobre PostgreSQL. O back-end está em fase de testes e Q.A, com lançamento previsto para janeiro de 2027. No Isótopos, sistema de anotações em nuvem, a API em Node.js segue MVC com middlewares de autenticação e validação, com persistência em PostgreSQL via Supabase.",
-      "Em parceria com agências de marketing, desenvolvo três landing pages para clínicas médicas e odontológicas com Astro e Tailwind CSS. Duas já estão no ar e a terceira entra em janeiro de 2027. As páginas saem com JavaScript zero por padrão, o que reduz o tempo de carregamento para campanhas de tráfego pago, e são construídas com foco em Core Web Vitals, SEO técnico e responsividade.",
-      "Sou professor no Ensino Médio Técnico em Sistemas pela SEED-PR, nas disciplinas de back-end e banco de dados. A rotina em sala exige comunicação clara e domínio dos fundamentos, e isso se reflete na forma como documento e apresento decisões técnicas.",
-      "O back-end do Isótopos roda em contêiner Docker em um servidor Linux próprio, enquanto o front-end fica hospedado na Netlify. O deploy deste portfólio roda em GitHub Actions. Esse ambiente é onde testo deploy e configuração de servidor antes de aplicar o mesmo processo em projetos maiores.",
+      "Sou Kalil Maciel Pock, desenvolvedor back-end em Curitiba. Minha base é Java (Spring Boot), Node.js e bancos relacionais — o tipo de trabalho que começa em regras de negócio, modelagem de dados e confiabilidade antes de qualquer interface. Gosto de entender o problema inteiro antes de escolher a ferramenta e de registrar decisões e limitações para quem vier depois.",
+      "Daí vem a entrega web: em parceria com agências de marketing, levo ao ar páginas institucionais e de captação para clínicas, com foco em desempenho e SEO técnico. Cuidar também da infraestrutura ajuda a enxergar o sistema inteiro e a simplificar cada camada sem perder o que importa.",
+      "Também sou professor na SEED-PR, no Ensino Médio Técnico em Sistemas. Ensinar fundamentos cobra clareza: explicar por que uma escolha técnica faz sentido, com exemplos concretos, virou parte do meu jeito de projetar e documentar sistemas. Os projetos abaixo reúnem essa prática.",
     ],
     facts: [
       { label: "Atuação", value: "Desenvolvedor Back-end (Java & Node.js)" },
